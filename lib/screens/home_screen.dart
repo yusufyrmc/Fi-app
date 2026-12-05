@@ -743,21 +743,21 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                     decoration: BoxDecoration(
-                      color: AppTheme.financeBlueSubtle,
+                      color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: AppTheme.financeBlue.withValues(alpha: 0.25)),
+                      border: Border.all(color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.3)),
                     ),
-                    child: const Row(
+                    child: Row(
                       children: [
-                        Icon(Icons.account_balance_wallet_outlined, size: 18, color: AppTheme.financeBlue),
-                        SizedBox(width: 8),
+                        Icon(Icons.account_balance_wallet_outlined, size: 18, color: Theme.of(context).colorScheme.primary),
+                        const SizedBox(width: 8),
                         Expanded(
                           child: Text(
                             'Maaşınızı ekleyin, bütçe takibiniz otomatik hesaplansın',
-                            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppTheme.financeBlue),
+                            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.primary),
                           ),
                         ),
-                        Icon(Icons.arrow_forward_ios, size: 13, color: AppTheme.financeBlue),
+                        Icon(Icons.arrow_forward_ios, size: 13, color: Theme.of(context).colorScheme.primary),
                       ],
                     ),
                   ),
@@ -772,7 +772,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: AppTheme.financeGreenSubtle,
+                    color: AppTheme.financeEmerald.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(color: AppTheme.financeEmerald.withValues(alpha: 0.4), width: 1.2),
                   ),
@@ -805,7 +805,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   style: TextStyle(
                                     fontSize: 11,
                                     fontWeight: FontWeight.bold,
-                                    color: AppTheme.financeGreenDark,
+                                    color: AppTheme.financeEmerald,
                                   ),
                                 ),
                                 SizedBox(width: 4),
@@ -815,10 +815,10 @@ class _HomeScreenState extends State<HomeScreen> {
                             const SizedBox(height: 2),
                             Text(
                               'Ayda ${analysis.potentialMonthlySavings.toStringAsFixed(0)} TL Tasarruf Edin!',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold,
-                                color: AppTheme.financeNavy,
+                                color: Theme.of(context).colorScheme.onSurface,
                               ),
                             ),
                             const SizedBox(height: 2),
@@ -826,7 +826,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               'Giderlerinize göre şuradan kısabilirsiniz 👉',
                               style: TextStyle(
                                 fontSize: 11,
-                                color: AppTheme.financeNavy.withValues(alpha: 0.7),
+                                color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
                               ),
                             ),
                           ],

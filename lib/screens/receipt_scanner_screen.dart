@@ -206,7 +206,7 @@ class _ReceiptScannerScreenState extends State<ReceiptScannerScreen>
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: AppTheme.financeBlueSubtle,
+                        color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(color: AppTheme.financeBlue.withValues(alpha: 0.3)),
                       ),
@@ -634,7 +634,7 @@ class _ReceiptScannerScreenState extends State<ReceiptScannerScreen>
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: AppTheme.financeBlueSubtle,
+                    color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(color: AppTheme.financeBlue.withValues(alpha: 0.25)),
                   ),

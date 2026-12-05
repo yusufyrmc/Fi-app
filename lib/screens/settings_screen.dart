@@ -493,13 +493,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   const SizedBox(height: 10),
                   // Hızlı Maaş Seçenekleri
                   Wrap(
-                    spacing: 6,
-                    runSpacing: 6,
+                    spacing: 8,
+                    runSpacing: 8,
                     children: [22104, 35000, 50000, 75000, 100000].map((val) {
+                      final primary = Theme.of(context).colorScheme.primary;
+                      final isMatched = _enteredSalary.round() == val;
                       return ActionChip(
-                        label: Text('${val.toString()} ₺', style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
-                        backgroundColor: AppTheme.financeBlueSubtle,
-                        side: BorderSide(color: AppTheme.financeBlue.withValues(alpha: 0.2)),
+                        label: Text(
+                          '$val ₺',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                            color: isMatched ? Colors.white : primary,
+                          ),
+                        ),
+                        backgroundColor: isMatched ? primary : primary.withValues(alpha: 0.12),
+                        side: BorderSide(color: primary.withValues(alpha: isMatched ? 1.0 : 0.35)),
                         onPressed: () {
                           _salaryController.text = val.toString();
                           setState(() {});
@@ -515,13 +524,30 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
+                    runSpacing: 8,
                     children: [100, 90, 80, 70].map((pct) {
                       final isSelected = _budgetPercentage == pct;
                       final label = pct == 100 ? '%100 (Tamamı)' : '%$pct (${100 - pct}% Tasarruf)';
                       return ChoiceChip(
-                        label: Text(label, style: TextStyle(fontSize: 11, fontWeight: isSelected ? FontWeight.bold : FontWeight.normal)),
+                        label: Text(
+                          label,
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
+                            color: isSelected
+                                ? Colors.white
+                                : Theme.of(context).colorScheme.onSurface,
+                          ),
+                        ),
                         selected: isSelected,
-                        selectedColor: AppTheme.financeEmerald.withValues(alpha: 0.2),
+                        checkmarkColor: Colors.white,
+                        selectedColor: AppTheme.financeEmerald,
+                        backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+                        side: BorderSide(
+                          color: isSelected
+                              ? AppTheme.financeEmerald
+                              : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.15),
+                        ),
                         onSelected: (_) => setState(() => _budgetPercentage = pct),
                       );
                     }).toList(),
@@ -531,23 +557,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     width: double.infinity,
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: AppTheme.financeGreenSubtle,
+                      color: AppTheme.financeEmerald.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: AppTheme.financeEmerald.withValues(alpha: 0.3)),
+                      border: Border.all(color: AppTheme.financeEmerald.withValues(alpha: 0.35)),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text(
+                        Text(
                           'Uygulanacak Aylık Bütçe:',
-                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppTheme.financeNavy),
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: Theme.of(context).colorScheme.onSurface,
+                          ),
                         ),
                         Text(
                           '${_calculatedBudget.toStringAsFixed(0)} ₺',
                           style: const TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w900,
-                            color: AppTheme.financeGreenDark,
+                            color: AppTheme.financeEmerald,
                           ),
                         ),
                       ],
@@ -587,16 +617,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: widget.isPremium
-                      ? [const Color(0xFFECFDF5), const Color(0xFFD1FAE5)]
-                      : [const Color(0xFFFFFBEB), const Color(0xFFFEF3C7)],
-                ),
+                color: widget.isPremium
+                    ? AppTheme.financeEmerald.withValues(alpha: 0.12)
+                    : const Color(0xFFF59E0B).withValues(alpha: 0.14),
                 borderRadius: BorderRadius.circular(18),
                 border: Border.all(
                   color: widget.isPremium
-                      ? AppTheme.financeEmerald.withValues(alpha: 0.5)
-                      : const Color(0xFFF59E0B).withValues(alpha: 0.5),
+                      ? AppTheme.financeEmerald.withValues(alpha: 0.45)
+                      : const Color(0xFFF59E0B).withValues(alpha: 0.45),
                 ),
               ),
               child: Column(
@@ -606,7 +634,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     children: [
                       Icon(
                         Icons.workspace_premium,
-                        color: widget.isPremium ? AppTheme.financeGreenDark : const Color(0xFFD97706),
+                        color: widget.isPremium ? AppTheme.financeEmerald : const Color(0xFFD97706),
                         size: 28,
                       ),
                       const SizedBox(width: 10),
@@ -619,7 +647,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               style: TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.bold,
-                                color: AppTheme.financeNavy,
+                                color: Theme.of(context).colorScheme.onSurface,
                               ),
                             ),
                             Text(
@@ -628,7 +656,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   : 'Sınırsız AI fiş tarama, detaylı analizler ve bulut yedekleme.',
                               style: TextStyle(
                                 fontSize: 11,
-                                color: AppTheme.financeNavy.withValues(alpha: 0.75),
+                                color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.72),
                               ),
                             ),
                           ],
@@ -655,7 +683,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       children: [
                         const Text(
                           'Plan: Premium Üyelik',
-                          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 12, color: AppTheme.financeGreenDark),
+                          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 12, color: AppTheme.financeEmerald),
                         ),
                         TextButton(
                           onPressed: _isUpdatingPremium
@@ -802,10 +830,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFFFEF3C7) : Theme.of(context).cardTheme.color,
+          color: isSelected
+              ? const Color(0xFFD97706).withValues(alpha: 0.16)
+              : Theme.of(context).cardTheme.color,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: isSelected ? const Color(0xFFD97706) : AppTheme.borderLight,
+            color: isSelected
+                ? const Color(0xFFD97706)
+                : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.15),
             width: isSelected ? 2 : 1,
           ),
         ),

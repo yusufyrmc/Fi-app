@@ -124,6 +124,14 @@ class AppTheme {
         textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
       ),
     ),
+    chipTheme: ChipThemeData(
+      backgroundColor: const Color(0xFFF1F5F9),
+      selectedColor: financeBlue.withValues(alpha: 0.15),
+      labelStyle: const TextStyle(color: textPrimaryLight, fontSize: 12, fontWeight: FontWeight.w600),
+      secondaryLabelStyle: const TextStyle(color: financeBlue, fontSize: 12, fontWeight: FontWeight.w700),
+      side: const BorderSide(color: borderLight),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+    ),
   );
 
   static ThemeData darkTheme = ThemeData(
@@ -189,6 +197,14 @@ class AppTheme {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
       ),
+    ),
+    chipTheme: ChipThemeData(
+      backgroundColor: surfaceDarkCard,
+      selectedColor: financeBlueLight.withValues(alpha: 0.25),
+      labelStyle: const TextStyle(color: textPrimaryDark, fontSize: 12, fontWeight: FontWeight.w600),
+      secondaryLabelStyle: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700),
+      side: const BorderSide(color: borderDark),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
     ),
   );
 }

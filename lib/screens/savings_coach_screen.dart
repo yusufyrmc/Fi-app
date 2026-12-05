@@ -135,18 +135,38 @@ class _SavingsCoachScreenState extends State<SavingsCoachScreen> {
                   children: [
                     Expanded(
                       child: ChoiceChip(
-                        label: const Center(child: Text('Para Ekle (+)')),
+                        label: Center(
+                          child: Text(
+                            'Para Ekle (+)',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: !isSubtract ? Colors.white : Theme.of(context).colorScheme.onSurface,
+                            ),
+                          ),
+                        ),
                         selected: !isSubtract,
-                        selectedColor: AppTheme.financeEmerald.withValues(alpha: 0.2),
+                        checkmarkColor: Colors.white,
+                        selectedColor: AppTheme.financeEmerald,
+                        backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
                         onSelected: (_) => setModalState(() => isSubtract = false),
                       ),
                     ),
                     const SizedBox(width: 8),
                     Expanded(
                       child: ChoiceChip(
-                        label: const Center(child: Text('Çıkar (-)')),
+                        label: Center(
+                          child: Text(
+                            'Çıkar (-)',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: isSubtract ? Colors.white : Theme.of(context).colorScheme.onSurface,
+                            ),
+                          ),
+                        ),
                         selected: isSubtract,
-                        selectedColor: AppTheme.danger.withValues(alpha: 0.2),
+                        checkmarkColor: Colors.white,
+                        selectedColor: AppTheme.danger,
+                        backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
                         onSelected: (_) => setModalState(() => isSubtract = true),
                       ),
                     ),
@@ -394,10 +414,15 @@ class _SavingsCoachScreenState extends State<SavingsCoachScreen> {
                       spacing: 6,
                       runSpacing: 6,
                       children: activePresets.map((p) {
+                        final primary = Theme.of(context).colorScheme.primary;
                         return ActionChip(
-                          avatar: Icon(SavingsGoal.iconFromName(p.icon), size: 15, color: AppTheme.financeBlue),
-                          label: Text(p.label, style: const TextStyle(fontSize: 11)),
-                          backgroundColor: AppTheme.financeBlueSubtle,
+                          avatar: Icon(SavingsGoal.iconFromName(p.icon), size: 15, color: primary),
+                          label: Text(
+                            p.label,
+                            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: primary),
+                          ),
+                          backgroundColor: primary.withValues(alpha: 0.12),
+                          side: BorderSide(color: primary.withValues(alpha: 0.28)),
                           onPressed: () {
                             setModalState(() {
                               titleCtrl.text = p.label;
@@ -806,23 +831,27 @@ class _SavingsCoachScreenState extends State<SavingsCoachScreen> {
                     child: Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: AppTheme.financeBlueSubtle,
+                        color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: AppTheme.financeBlue.withValues(alpha: 0.3)),
+                        border: Border.all(color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.3)),
                       ),
-                      child: const Row(
+                      child: Row(
                         children: [
-                          Icon(Icons.directions_car, color: AppTheme.financeBlue, size: 22),
-                          SizedBox(width: 8),
+                          Icon(Icons.directions_car, color: Theme.of(context).colorScheme.primary, size: 22),
+                          const SizedBox(width: 8),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
                                   'Bir Şey Alacağım',
-                                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppTheme.financeBlue),
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.bold,
+                                    color: Theme.of(context).colorScheme.primary,
+                                  ),
                                 ),
-                                Text(
+                                const Text(
                                   'Araba, telefon vb.',
                                   style: TextStyle(fontSize: 10, color: Colors.grey),
                                 ),
@@ -842,7 +871,7 @@ class _SavingsCoachScreenState extends State<SavingsCoachScreen> {
                     child: Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: AppTheme.financeGreenSubtle,
+                        color: AppTheme.financeEmerald.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(color: AppTheme.financeEmerald.withValues(alpha: 0.35)),
                       ),
@@ -856,7 +885,7 @@ class _SavingsCoachScreenState extends State<SavingsCoachScreen> {
                               children: [
                                 Text(
                                   'Tasarruf Edeceğim',
-                                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppTheme.financeGreenDark),
+                                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppTheme.financeEmerald),
                                 ),
                                 Text(
                                   'Kenara para at',
@@ -1103,7 +1132,9 @@ class _SavingsCoachScreenState extends State<SavingsCoachScreen> {
               _quickDepositChip('+5.000 ₺', () => _addContribution(goal, 5000), accent),
               ActionChip(
                 avatar: Icon(Icons.add_circle_outline, size: 15, color: accent),
-                label: const Text('Tutar Gir', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
+                label: Text('Tutar Gir', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: accent)),
+                backgroundColor: accent.withValues(alpha: 0.1),
+                side: BorderSide(color: accent.withValues(alpha: 0.25)),
                 onPressed: () => _showCustomContributionDialog(goal),
               ),
             ],

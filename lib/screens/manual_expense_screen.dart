@@ -162,11 +162,16 @@ class _ManualExpenseScreenState extends State<ManualExpenseScreen> {
                   // Hızlı Tutar Ekleme Butonları
                   Wrap(
                     spacing: 8,
+                    runSpacing: 6,
                     children: [50.0, 100.0, 250.0, 500.0, 1000.0].map((val) {
+                      final primary = Theme.of(context).colorScheme.primary;
                       return ActionChip(
-                        label: Text('+${val.toStringAsFixed(0)} ₺', style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
-                        backgroundColor: AppTheme.financeBlueSubtle,
-                        side: BorderSide(color: AppTheme.financeBlue.withValues(alpha: 0.2)),
+                        label: Text(
+                          '+${val.toStringAsFixed(0)} ₺',
+                          style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: primary),
+                        ),
+                        backgroundColor: primary.withValues(alpha: 0.12),
+                        side: BorderSide(color: primary.withValues(alpha: 0.3)),
                         onPressed: () => _addPresetAmount(val),
                       );
                     }).toList(),
